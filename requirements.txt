@@ -1,0 +1,6 @@
+discord.py[voice]==2.7.1
+# davey 0.2.x no es compatible con discord.py 2.7.1: el audio sale sin cifrar y nadie lo escucha
+davey==0.1.7
+imageio-ffmpeg
+aiohttp
+python-dotenv

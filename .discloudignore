@@ -1,0 +1,11 @@
+# Secretos: NUNCA subir
+token.txt
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.bak

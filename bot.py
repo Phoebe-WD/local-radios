@@ -1,0 +1,240 @@
+"""Bot de Discord que pone radios chilenas en vivo en un canal de voz.
+
+Comandos:  /radio <estación> -> entra a tu canal de voz y pone la estación elegida
+           /rock             -> atajo para Rock & Pop 94.1
+           /corazon          -> atajo para Radio Corazón 101.3
+           /stop             -> sale del canal
+           /cancion          -> muestra qué canción suena en la estación actual
+El token se lee de la variable de entorno DISCORD_TOKEN (o de un archivo .env).
+En tu PC también sirve el archivo token.txt junto a este archivo. Nunca lo subas a GitHub.
+"""
+import asyncio
+import logging
+import os
+import shutil
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import aiohttp
+import discord
+import imageio_ffmpeg
+from discord import app_commands
+from dotenv import load_dotenv
+
+# Para agregar otra radio de Triton/StreamTheWorld basta con sumar una entrada aquí
+# (y su opción en el comando /radio más abajo).
+STATIONS = {
+    "rock": {"name": "Rock & Pop 94.1", "mount": "ROCK_AND_POP", "emoji": "🤘", "color": 0xE4002B},
+    "corazon": {"name": "Radio Corazón 101.3", "mount": "CORAZON", "emoji": "❤️", "color": 0xFF2D7A},
+}
+DEFAULT_STATION = "rock"
+STREAM_URL = "https://playerservices.streamtheworld.com/api/livestream-redirect/{mount}.mp3"
+NOW_PLAYING_URL = ("https://np.tritondigital.com/public/nowplaying"
+                   "?mountName={mount}&numberToFetch=1&eventType=track")
+FFMPEG = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()   # en Discloud usa el del sistema
+FFMPEG_BEFORE = "-reconnect 1 -reconnect_streamed 1 -reconnect_on_network_error 1 -reconnect_delay_max 5"
+VOLUME = 0.5
+
+HERE = Path(__file__).resolve().parent
+logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datefmt="%H:%M:%S")
+log = logging.getLogger("rockandpop")
+
+intents = discord.Intents.default()
+client = discord.Client(intents=intents)
+tree = app_commands.CommandTree(client)
+wanted: set[int] = set()          # servidores donde el usuario quiere que siga sonando
+current: dict[int, str] = {}      # estación elegida en cada servidor
+last_station = DEFAULT_STATION    # la última que se puso (para el estado del bot)
+
+
+async def now_playing(station: str) -> dict | None:
+    """Pregunta a Triton qué canción suena. Devuelve dict con title/artist/album/cover."""
+    url = NOW_PLAYING_URL.format(mount=STATIONS[station]["mount"])
+    try:
+        async with aiohttp.ClientSession() as s:
+            async with s.get(url, timeout=aiohttp.ClientTimeout(total=8)) as r:
+                root = ET.fromstring(await r.text())
+        info = root.find("nowplaying-info")
+        if info is None:
+            return None
+        p = {e.get("name"): (e.text or "").strip() for e in info.findall("property")}
+        return {"title": p.get("cue_title", ""), "artist": p.get("track_artist_name", ""),
+                "album": p.get("track_album_name", ""), "cover": p.get("track_cover_url", "")}
+    except Exception as e:
+        log.warning("No se pudo leer la canción actual: %s", e)
+        return None
+
+
+def start_stream(vc: discord.VoiceClient) -> None:
+    station = current.get(vc.guild.id, DEFAULT_STATION)
+    stream = STREAM_URL.format(mount=STATIONS[station]["mount"])
+    source = discord.PCMVolumeTransformer(
+        discord.FFmpegPCMAudio(stream, executable=FFMPEG, before_options=FFMPEG_BEFORE, options="-vn"),
+        volume=VOLUME)
+
+    def after(err):
+        if err:
+            log.warning("El stream se cortó: %s", err)
+        # si nadie pidió /stop, vuelve a conectar la radio
+        if vc.guild.id in wanted and vc.is_connected():
+            asyncio.run_coroutine_threadsafe(restart_later(vc), client.loop)
+
+    vc.play(source, after=after)
+
+
+async def restart_later(vc: discord.VoiceClient) -> None:
+    await asyncio.sleep(3)
+    if vc.guild.id in wanted and vc.is_connected() and not vc.is_playing():
+        log.info("Reconectando la radio en %s", vc.guild.name)
+        start_stream(vc)
+
+
+async def play_station(inter: discord.Interaction, station: str) -> None:
+    global last_station
+    if not isinstance(inter.user, discord.Member) or not inter.user.voice or not inter.user.voice.channel:
+        await inter.response.send_message("Entra primero a un canal de voz 🎧", ephemeral=True)
+        return
+    await inter.response.defer(thinking=True)
+    channel = inter.user.voice.channel
+    vc = inter.guild.voice_client
+    try:
+        if vc is None:
+            vc = await channel.connect(self_deaf=True)
+        elif vc.channel != channel:
+            await vc.move_to(channel)
+    except Exception as e:
+        log.exception("No pude entrar al canal")
+        await inter.followup.send(f"No pude entrar a **{channel.name}**: {e}")
+        return
+    wanted.add(inter.guild.id)
+    current[inter.guild.id] = station
+    last_station = station
+    if vc.is_playing():
+        vc.stop()   # el after() no reinicia porque lo hacemos aquí mismo
+    start_stream(vc)
+    st = STATIONS[station]
+    np = await now_playing(station)
+    extra = f"\n🎵 Sonando: **{np['title']}** — {np['artist']}" if np and np["title"] else ""
+    await inter.followup.send(f"{st['emoji']} **{st['name']}** en vivo en **{channel.name}**{extra}")
+
+
+@tree.command(name="radio", description="Elige qué radio poner en tu canal de voz")
+@app_commands.describe(estacion="La estación que quieres escuchar")
+@app_commands.choices(estacion=[
+    app_commands.Choice(name=st["name"], value=key) for key, st in STATIONS.items()
+])
+async def radio(inter: discord.Interaction, estacion: app_commands.Choice[str]):
+    await play_station(inter, estacion.value)
+
+
+@tree.command(name="rock", description="Pone Rock & Pop 94.1 en vivo en tu canal de voz")
+async def rock(inter: discord.Interaction):
+    await play_station(inter, "rock")
+
+
+@tree.command(name="corazon", description="Pone Radio Corazón 101.3 en vivo en tu canal de voz")
+async def corazon(inter: discord.Interaction):
+    await play_station(inter, "corazon")
+
+
+@tree.command(name="stop", description="Apaga la radio y sale del canal de voz")
+async def stop(inter: discord.Interaction):
+    wanted.discard(inter.guild.id)
+    vc = inter.guild.voice_client
+    if vc:
+        vc.stop()
+        await vc.disconnect()
+        await inter.response.send_message("📴 Radio apagada.")
+    else:
+        await inter.response.send_message("No estoy en ningún canal.", ephemeral=True)
+
+
+@tree.command(name="cancion", description="Muestra qué canción está sonando en la radio actual")
+async def cancion(inter: discord.Interaction):
+    await inter.response.defer()
+    station = current.get(inter.guild.id, DEFAULT_STATION)
+    st = STATIONS[station]
+    np = await now_playing(station)
+    if not np or not np["title"]:
+        await inter.followup.send("Ahora mismo no hay información de la canción (puede ser tanda o locución).")
+        return
+    emb = discord.Embed(title=np["title"], description=np["artist"], color=st["color"])
+    if np["album"]:
+        emb.add_field(name="Álbum", value=np["album"], inline=False)
+    if np["cover"]:
+        emb.set_thumbnail(url=np["cover"])
+    emb.set_footer(text=f"{st['name']} en vivo")
+    await inter.followup.send(embed=emb)
+
+
+async def status_loop():
+    """Pone la canción actual en el estado del bot ('Escuchando ...')."""
+    await client.wait_until_ready()
+    last = None
+    while not client.is_closed():
+        np = await now_playing(last_station)
+        name = STATIONS[last_station]["name"]
+        text = f"{np['title']} — {np['artist']}" if np and np["title"] else name
+        if text != last:
+            await client.change_presence(activity=discord.Activity(
+                type=discord.ActivityType.listening, name=text[:120]))
+            last = text
+        await asyncio.sleep(30)
+
+
+@client.event
+async def on_ready():
+    # registra los comandos en cada servidor (así aparecen al instante)
+    for g in client.guilds:
+        tree.copy_global_to(guild=g)
+        await tree.sync(guild=g)
+    log.info("Conectado como %s en %d servidor(es). Comandos: /radio /rock /corazon /stop /cancion", client.user, len(client.guilds))
+    if not hasattr(client, "_status_task"):
+        client._status_task = client.loop.create_task(status_loop())
+
+
+@client.event
+async def on_guild_join(guild: discord.Guild):
+    tree.copy_global_to(guild=guild)
+    await tree.sync(guild=guild)
+    log.info("Entré a un servidor nuevo: %s", guild.name)
+
+
+@client.event
+async def on_voice_state_update(member, before, after):
+    # si lo sacan del canal a mano, deja de intentar reconectar
+    if member.id == client.user.id and before.channel and not after.channel:
+        wanted.discard(member.guild.id)
+
+
+def get_token() -> str:
+    load_dotenv(HERE / ".env")
+    token = os.getenv("DISCORD_TOKEN", "").strip()
+    token_file = HERE / "token.txt"
+    if not token and token_file.exists():
+        token = token_file.read_text(encoding="utf-8").strip()
+    return "" if token.startswith("PEGA") else token
+
+
+def pause() -> None:
+    # en el hosting no hay teclado: input() fallaría, así que solo esperamos en una consola real
+    if os.isatty(0):
+        input("Presiona Enter para salir...")
+
+
+def main():
+    token = get_token()
+    if not token:
+        print("\nFalta el token del bot.\nDefine la variable DISCORD_TOKEN (en Discloud: Variables de la app) "
+              "o, en tu PC, pega el token en token.txt.\n")
+        pause()
+        return
+    try:
+        client.run(token, log_handler=None)
+    except discord.LoginFailure:
+        print("\nEl token no es válido. Genera uno nuevo con 'Reset Token' en el Developer Portal.\n")
+        pause()
+
+
+if __name__ == "__main__":
+    main()
