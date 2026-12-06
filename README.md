@@ -31,7 +31,7 @@ Bot de Discord que pone radios chilenas en vivo en un canal de voz:
 El bot solo necesita **View Channels**, **Connect** y **Speak** (valor `3146752`). No le des Administrator.
 
 ```
-https://discord.com/oauth2/authorize?client_id=TU_CLIENT_ID&scope=bot+applications.commands&permissions=3146752
+https://discord.com/oauth2/authorize?client_id=1575665900772794440&scope=bot+applications.commands&permissions=3146752
 ```
 
 Para agregarlo a un servidor hay que ser dueño o tener **Manage Server** (regla de Discord).
