@@ -9,3 +9,6 @@ __pycache__/
 venv/
 .venv/
 *.bak
+
+# Página web (GitHub Pages), no la necesita el bot
+docs/

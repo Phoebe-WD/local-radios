@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalRadios — Radios chilenas en vivo en Discord</title>
+  <meta name="description" content="Bot de Discord que pone Rock &amp; Pop 94.1 y Radio Corazón 101.3 en vivo en tu canal de voz.">
+  <link rel="stylesheet" href="legal/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/4a7cd294ab.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">LocalRadios</a>
+      <div class="nav-links">
+        <a href="legal/terms-of-service.html">Términos de Servicio</a>
+        <a href="legal/privacy-policy.html">Política de Privacidad</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <span class="hero-icon"><i class="fa-solid fa-radio"></i></span>
+    <h1>LocalRadios</h1>
+    <p>Un bot de Discord que pone radios chilenas en vivo en tu canal de voz, con la canción que está sonando en todo momento.</p>
+    <a href="https://discord.com/oauth2/authorize?client_id=TU_CLIENT_ID&amp;permissions=3146752&amp;integration_type=0&amp;scope=bot+applications.commands" target="_blank" rel="noopener" class="cta-button">
+      <i class="fa-brands fa-discord"></i> <span>Añadir a Discord</span>
+    </a>
+    <p class="cta-note">Solo pide ver canales, conectarse y hablar. Nunca permisos de administrador.</p>
+  </div>
+
+  <div class="stations">
+    <div class="station-card rock">
+      <span class="icon"><i class="fa-solid fa-guitar"></i></span>
+      <div>
+        <h3>Rock &amp; Pop 94.1</h3>
+        <p><code>/rock</code> o <code>/radio</code></p>
+      </div>
+    </div>
+    <div class="station-card corazon">
+      <span class="icon"><i class="fa-solid fa-heart"></i></span>
+      <div>
+        <h3>Radio Corazón 101.3</h3>
+        <p><code>/corazon</code> o <code>/radio</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <span class="icon"><i class="fa-solid fa-tower-broadcast"></i></span>
+      <h3>En vivo</h3>
+      <p>La señal oficial de la radio, directo en tu canal de voz.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon"><i class="fa-solid fa-music"></i></span>
+      <h3>Qué está sonando</h3>
+      <p>Usa <code>/cancion</code> para ver el tema, el artista y la carátula.</p>
+    </div>
+    <div class="feature-card">
+      <span class="icon"><i class="fa-solid fa-rotate"></i></span>
+      <h3>Se reconecta solo</h3>
+      <p>Si la señal se corta, el bot vuelve a conectar la radio sin que hagas nada.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>Comandos</h2>
+    <p class="section-note">Cualquier miembro del servidor puede usarlos. Entra primero a un canal de voz.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Comando</th><th>Qué hace</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/radio &lt;estación&gt;</code></td><td>Elige la radio y la pone en tu canal de voz</td></tr>
+          <tr><td><code>/rock</code></td><td>Atajo para Rock &amp; Pop 94.1</td></tr>
+          <tr><td><code>/corazon</code></td><td>Atajo para Radio Corazón 101.3</td></tr>
+          <tr><td><code>/cancion</code></td><td>Muestra qué canción suena en la radio actual</td></tr>
+          <tr><td><code>/stop</code></td><td>Apaga la radio y sale del canal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>Problemas comunes</h2>
+    <div class="help-item">
+      <h3>Escribo <code>/stop</code> y el bot no responde</h3>
+      <p>Si en el chat no aparece "<em>usuario</em> ha utilizado /stop", el mensaje se mandó como texto y nunca llegó al bot. Tienes que <strong>elegir el comando del menú</strong> que aparece al escribir <code>/</code>. Si el menú no aparece, un administrador del servidor debe revisar:</p>
+      <ol>
+        <li><em>Editar canal → Permisos</em>: tu rol (o <code>@everyone</code>) debe tener <strong>Usar comandos de aplicación</strong> permitido.</li>
+        <li><em>Ajustes del servidor → Integraciones → LocalRadios</em>: que el bot no esté restringido a ciertos roles o canales.</li>
+      </ol>
+    </div>
+    <div class="help-item">
+      <h3>"No pude entrar al canal"</h3>
+      <p>El bot no tiene permiso en ese canal de voz (pasa en canales privados). Dale al rol del bot <strong>Ver canal</strong>, <strong>Conectar</strong> y <strong>Hablar</strong> en ese canal.</p>
+    </div>
+  </div>
+
+  <div class="content-section links-section">
+    <h2>Legal</h2>
+    <div class="link-cards">
+      <a href="legal/terms-of-service.html" class="link-card">
+        <span class="link-icon"><i class="fa-solid fa-file-contract"></i></span>
+        <span>Términos de Servicio</span>
+      </a>
+      <a href="legal/privacy-policy.html" class="link-card">
+        <span class="link-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span>Política de Privacidad</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>LocalRadios &mdash; Radios chilenas en vivo para Discord</p>
+    <p class="footer-disclaimer">Rock &amp; Pop y Radio Corazón son marcas de sus respectivos dueños. LocalRadios es un proyecto independiente y no está afiliado ni respaldado por ellas.</p>
+  </footer>
+</body>
+</html>

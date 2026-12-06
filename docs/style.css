@@ -1,0 +1,280 @@
+/* ==========================================
+   HERO
+   ========================================== */
+
+.hero {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 6rem 2rem 4rem;
+  text-align: center;
+}
+
+.hero-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  background: linear-gradient(135deg, var(--rock), var(--corazon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--rock), var(--corazon), var(--sand));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--rock), var(--corazon));
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.85rem 2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 45, 122, 0.35);
+  color: #fff;
+  text-decoration: none;
+}
+
+.cta-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   STATIONS
+   ========================================== */
+
+.stations {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.station-card {
+  flex: 1 1 300px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--station-color);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+}
+
+.station-card.rock {
+  --station-color: var(--rock);
+}
+
+.station-card.corazon {
+  --station-color: var(--corazon);
+}
+
+.station-card .icon {
+  font-size: 1.8rem;
+  color: var(--station-color);
+}
+
+.station-card h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.station-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   FEATURES
+   ========================================== */
+
+.features {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.feature-card {
+  flex: 1 1 220px;
+  max-width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.feature-card:hover {
+  border-color: var(--corazon);
+  transform: translateY(-2px);
+}
+
+.feature-card .icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+  display: block;
+  color: var(--corazon);
+}
+
+.feature-card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blush);
+  margin: 0 0 0.5rem;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================
+   CONTENT SECTIONS (commands, help, legal)
+   ========================================== */
+
+.content-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+.content-section > h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--blush);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.help-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.help-item h3 {
+  margin-top: 0;
+}
+
+.help-item p:last-child,
+.help-item ol:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   LEGAL LINKS
+   ========================================== */
+
+.links-section {
+  text-align: center;
+}
+
+.link-cards {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.8rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.link-card:hover {
+  border-color: var(--blush);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.link-card .link-icon {
+  font-size: 1.2rem;
+  color: var(--blush);
+}
+
+.link-card span {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 4rem 1.5rem 3rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .stations,
+  .features,
+  .content-section {
+    padding: 0 1.5rem 3rem;
+  }
+
+  .feature-card {
+    max-width: none;
+  }
+
+  .link-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
