@@ -15,8 +15,8 @@ Bot de Discord que pone radios chilenas en vivo en un canal de voz:
 
 ## Despliegue en Discloud (desde GitHub)
 
-1. En Discloud: **Configurações → Integração com GitHub**, conecta tu cuenta y da acceso a este repositorio.
-2. **Aplicações → + Upload → GitHub**, elige este repo y la rama `main`.
+1. En Discloud, ve a **Configuración → Integración con GitHub**, conecta tu cuenta y da acceso a este repositorio.
+2. En **Aplicaciones → + Upload → GitHub**, elige este repo y la rama `main`.
 3. Agrega la variable de entorno `DISCORD_TOKEN` con el token del bot (en el formulario de subida o en **Variables** de la app). **No subas el token al repo.**
 4. Discloud lee `discloud.config` (Python, `MAIN=bot.py`, ffmpeg por APT) e instala `requirements.txt`. Cada push a `main` vuelve a desplegar.
 
@@ -28,13 +28,13 @@ Bot de Discord que pone radios chilenas en vivo en un canal de voz:
 
 ## Invitar el bot
 
-El bot solo necesita **View Channels**, **Connect** y **Speak** (valor `3146752`). No le des Administrator.
+El bot solo necesita **Ver canales**, **Conectar** y **Hablar** (valor `3146752`). No le des permisos de administrador.
 
 ```
 https://discord.com/oauth2/authorize?client_id=1575665900772794440&scope=bot+applications.commands&permissions=3146752
 ```
 
-Para agregarlo a un servidor hay que ser dueño o tener **Manage Server** (regla de Discord).
+Para agregarlo a un servidor hay que ser dueño o tener el permiso **Gestionar servidor** (regla de Discord).
 
 ## Problemas comunes
 
@@ -45,7 +45,7 @@ Para agregarlo a un servidor hay que ser dueño o tener **Manage Server** (regla
 
 Al escribir `/` debe aparecer el menú con los comandos del bot; hay que **elegir el comando de la lista** (clic o Tab). Si el menú no aparece aunque el permiso esté bien, reiniciar Discord (Ctrl+R).
 
-**"No pude entrar a *canal*".** El bot no tiene **Connect** o **Speak** en ese canal de voz (típico en canales privados). Darle al rol del bot **View Channel + Connect + Speak** en ese canal.
+**"No pude entrar a *canal*".** El bot no tiene **Conectar** o **Hablar** en ese canal de voz (típico en canales privados). Darle al rol del bot **Ver canal**, **Conectar** y **Hablar** en ese canal.
 
 ## Página web
 
