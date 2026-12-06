@@ -1,0 +1,301 @@
+/* ==========================================
+   PALETTE
+   Rock Red:      #E4002B
+   Corazon Pink:  #FF2D7A
+   Blush:         #FF8FB1
+   Sand:          #FFC6A8
+   Night:         #120A0D
+   ========================================== */
+
+:root {
+  --rock: #E4002B;
+  --corazon: #FF2D7A;
+  --blush: #FF8FB1;
+  --sand: #FFC6A8;
+
+  --bg: #120A0D;
+  --surface: #1E1216;
+  --surface-hover: #2A191F;
+  --text: #F3E6EA;
+  --text-muted: #B89CA5;
+  --border: rgba(255, 45, 122, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   NAV
+   ========================================== */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(18, 10, 13, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--rock), var(--corazon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-links a.active {
+  color: var(--blush);
+  border-bottom-color: var(--blush);
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+header {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--rock), var(--corazon), var(--sand));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.updated {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--blush);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--sand);
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+p {
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+
+ul, ol {
+  margin: 0.5rem 0 1rem 1.5rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+li::marker {
+  color: var(--corazon);
+}
+
+a {
+  color: var(--blush);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--sand);
+  text-decoration: underline;
+}
+
+strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+code {
+  background: var(--surface);
+  color: var(--blush);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  border: 1px solid var(--border);
+}
+
+/* ==========================================
+   TABLE
+   ========================================== */
+
+.table-wrapper {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: linear-gradient(135deg, rgba(228, 0, 43, 0.15), rgba(255, 45, 122, 0.15));
+}
+
+th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  color: var(--blush);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+td {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* ==========================================
+   CONTACT CARD
+   ========================================== */
+
+.contact-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.contact-card span {
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+footer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+footer p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+footer .footer-disclaimer {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .nav-inner {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+
+  header {
+    padding: 3rem 1.5rem 1.5rem;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  main {
+    padding: 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+}

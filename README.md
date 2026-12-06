@@ -26,6 +26,37 @@ Bot de Discord que pone radios chilenas en vivo en un canal de voz:
 2. Pega el token en `token.txt` (o crea un `.env` a partir de `.env.example`).
 3. Doble clic en `Iniciar bot.bat`.
 
+## Invitar el bot
+
+El bot solo necesita **View Channels**, **Connect** y **Speak** (valor `3146752`). No le des Administrator.
+
+```
+https://discord.com/oauth2/authorize?client_id=TU_CLIENT_ID&scope=bot+applications.commands&permissions=3146752
+```
+
+Para agregarlo a un servidor hay que ser dueño o tener **Manage Server** (regla de Discord).
+
+## Problemas comunes
+
+**Alguien escribe `/stop` o `/radio` y el bot no responde.** Si en el chat no aparece "*usuario* ha utilizado /comando", el mensaje se mandó como texto normal y nunca llegó al bot. Pasa cuando esa persona no tiene permiso para usar comandos de apps. Un admin del servidor debe revisar:
+
+1. *Editar canal → Permisos*: `@everyone` (o el rol de la persona) debe tener **Usar comandos de aplicación** en ✅ o neutro, no en ❌. Revisarlo también en *Ajustes del servidor → Roles → @everyone*.
+2. *Ajustes del servidor → Integraciones → el bot*: que no esté restringido a ciertos roles o canales.
+
+Al escribir `/` debe aparecer el menú con los comandos del bot; hay que **elegir el comando de la lista** (clic o Tab). Si el menú no aparece aunque el permiso esté bien, reiniciar Discord (Ctrl+R).
+
+**"No pude entrar a *canal*".** El bot no tiene **Connect** o **Speak** en ese canal de voz (típico en canales privados). Darle al rol del bot **View Channel + Connect + Speak** en ese canal.
+
+## Página web
+
+La landing y las páginas legales están en `docs/` y se publican con GitHub Pages (**Settings → Pages → rama `main`, carpeta `/docs`**):
+
+- Inicio: `https://phoebe-wd.github.io/local-radios/`
+- Términos: `https://phoebe-wd.github.io/local-radios/legal/terms-of-service.html`
+- Privacidad: `https://phoebe-wd.github.io/local-radios/legal/privacy-policy.html`
+
+Pega los links de Términos y Privacidad en el Developer Portal (**General Information → Terms of Service URL / Privacy Policy URL**).
+
 ## Agregar otra radio
 
 Si la radio transmite por Triton/StreamTheWorld, suma una entrada en `STATIONS` dentro de `bot.py`.
