@@ -21,11 +21,30 @@ import imageio_ffmpeg
 from discord import app_commands
 from dotenv import load_dotenv
 
-# Para agregar otra radio de Triton/StreamTheWorld basta con sumar una entrada aquí
-# (y su opción en el comando /radio más abajo).
+# Para agregar otra radio basta con sumar una entrada aquí: aparece sola en /radio (máximo 25).
+# "mount": radio de Triton/StreamTheWorld, con datos de la canción.
+# "url":   señal directa, sin datos de la canción.
 STATIONS = {
     "rock": {"name": "Rock & Pop 94.1", "mount": "ROCK_AND_POP", "emoji": "🤘", "color": 0xE4002B},
     "corazon": {"name": "Radio Corazón 101.3", "mount": "CORAZON", "emoji": "❤️", "color": 0xFF2D7A},
+    "los40": {"name": "Los 40 101.7", "mount": "LOS40_CHILE", "emoji": "🎧", "color": 0xF7A600},
+    "disney": {"name": "Radio Disney 95.3", "url": "https://mdstrm.com/audio/67fe714d82a1ac0e129ae3cc/live.m3u8",
+               "emoji": "✨", "color": 0x1E6FFF},
+    "biobio": {"name": "Radio Bío Bío 99.7", "url": "https://unlimited3-cl.dps.live/biobiosantiago/mp3/icecast.audio",
+               "emoji": "📰", "color": 0x0072BC},
+    "carabineros": {"name": "Radio Carabineros", "url": "https://streaming.prositel.cl/8374/stream",
+                    "emoji": "🚓", "color": 0x1B8A4B},
+    # ADN es de Triton, pero sus datos de canción quedan desactualizados por horas
+    "adn": {"name": "ADN 91.7", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ADN.mp3",
+            "emoji": "🎙️", "color": 0x00A3E0},
+    "pudahuel": {"name": "Radio Pudahuel 90.5", "mount": "PUDAHUEL", "emoji": "💃", "color": 0xE8412A},
+    "futuro": {"name": "Radio Futuro 88.9", "mount": "FUTURO", "emoji": "🎸", "color": 0xC1121F},
+    "concierto": {"name": "Radio Concierto 88.5", "mount": "CONCIERTO", "emoji": "📻", "color": 0x8E5CF7},
+    "activa": {"name": "Radio Activa 92.5", "mount": "ACTIVA", "emoji": "🔥", "color": 0xFF6B00},
+    "fmdos": {"name": "FM Dos 98.5", "mount": "FMDOS", "emoji": "💜", "color": 0xB565D9},
+    "imagina": {"name": "Radio Imagina 88.1", "mount": "IMAGINA", "emoji": "🌙", "color": 0x2FA8A0},
+    "cooperativa": {"name": "Radio Cooperativa 93.3", "url": "https://unlimited3-cl.dps.live/cooperativafm/mp3/icecast.audio",
+                    "emoji": "🗞️", "color": 0xD62828},
 }
 DEFAULT_STATION = "rock"
 STREAM_URL = "https://playerservices.streamtheworld.com/api/livestream-redirect/{mount}.mp3"
@@ -47,9 +66,17 @@ current: dict[int, str] = {}      # estación elegida en cada servidor
 last_station = DEFAULT_STATION    # la última que se puso (para el estado del bot)
 
 
+def stream_url(station: str) -> str:
+    st = STATIONS[station]
+    return st.get("url") or STREAM_URL.format(mount=st["mount"])
+
+
 async def now_playing(station: str) -> dict | None:
     """Pregunta a Triton qué canción suena. Devuelve dict con title/artist/album/cover."""
-    url = NOW_PLAYING_URL.format(mount=STATIONS[station]["mount"])
+    mount = STATIONS[station].get("mount")
+    if not mount:
+        return None
+    url = NOW_PLAYING_URL.format(mount=mount)
     try:
         async with aiohttp.ClientSession() as s:
             async with s.get(url, timeout=aiohttp.ClientTimeout(total=8)) as r:
@@ -67,9 +94,8 @@ async def now_playing(station: str) -> dict | None:
 
 def start_stream(vc: discord.VoiceClient) -> None:
     station = current.get(vc.guild.id, DEFAULT_STATION)
-    stream = STREAM_URL.format(mount=STATIONS[station]["mount"])
     source = discord.PCMVolumeTransformer(
-        discord.FFmpegPCMAudio(stream, executable=FFMPEG, before_options=FFMPEG_BEFORE, options="-vn"),
+        discord.FFmpegPCMAudio(stream_url(station), executable=FFMPEG, before_options=FFMPEG_BEFORE, options="-vn"),
         volume=VOLUME)
 
     def after(err):
