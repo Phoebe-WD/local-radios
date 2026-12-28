@@ -1,7 +1,27 @@
 # LocalRadios
 
-Bot de Discord que pone radios chilenas en vivo en un canal de voz:
-**Rock & Pop 94.1** y **Radio Corazón 101.3**.
+Bot de Discord que pone radios chilenas en vivo en un canal de voz.
+
+## Radios
+
+| Radio | `/cancion` |
+|---|---|
+| Rock & Pop 94.1 | ✅ |
+| Radio Corazón 101.3 | ✅ |
+| Los 40 101.7 | ✅ |
+| Radio Disney 95.3 | — |
+| Radio Bío Bío 99.7 | — |
+| Radio Carabineros | — |
+| ADN 91.7 | — |
+| Radio Pudahuel 90.5 | ✅ |
+| Radio Futuro 88.9 | ✅ |
+| Radio Concierto 88.5 | ✅ |
+| Radio Activa 92.5 | ✅ |
+| FM Dos 98.5 | ✅ |
+| Radio Imagina 88.1 | ✅ |
+| Radio Cooperativa 93.3 | — |
+
+En las radios marcadas con — el bot no tiene datos de la canción que suena.
 
 ## Comandos
 
@@ -59,4 +79,7 @@ Pega los links de Términos y Privacidad en el Developer Portal (**General Infor
 
 ## Agregar otra radio
 
-Si la radio transmite por Triton/StreamTheWorld, suma una entrada en `STATIONS` dentro de `bot.py`.
+Suma una entrada en `STATIONS` dentro de `bot.py` y aparecerá sola en `/radio` (Discord permite hasta 25 opciones):
+
+- **Triton/StreamTheWorld:** usa `"mount"` con el nombre de la señal. Incluye los datos de `/cancion`.
+- **Otro proveedor:** usa `"url"` con la dirección directa del audio (MP3, AAC o `.m3u8`). No muestra la canción.
