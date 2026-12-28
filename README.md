@@ -30,6 +30,10 @@ En las radios marcadas con — el bot no tiene datos de la canción que suena.
 | `/radio estacion:` | Elige la radio y la pone en tu canal de voz |
 | `/rock` | Atajo para Rock & Pop 94.1 |
 | `/corazon` | Atajo para Radio Corazón 101.3 |
+| `/los40` | Atajo para Los 40 101.7 |
+| `/disney` | Atajo para Radio Disney 95.3 |
+| `/biobio` | Atajo para Radio Bío Bío 99.7 |
+| `/carabineros` | Atajo para Radio Carabineros |
 | `/cancion` | Muestra qué canción suena en la radio actual |
 | `/stop` | Apaga la radio y sale del canal |
 

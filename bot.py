@@ -3,6 +3,10 @@
 Comandos:  /radio <estación> -> entra a tu canal de voz y pone la estación elegida
            /rock             -> atajo para Rock & Pop 94.1
            /corazon          -> atajo para Radio Corazón 101.3
+           /los40            -> atajo para Los 40 101.7
+           /disney           -> atajo para Radio Disney 95.3
+           /biobio           -> atajo para Radio Bío Bío 99.7
+           /carabineros      -> atajo para Radio Carabineros
            /stop             -> sale del canal
            /cancion          -> muestra qué canción suena en la estación actual
 El token se lee de la variable de entorno DISCORD_TOKEN (o de un archivo .env).
@@ -163,6 +167,26 @@ async def corazon(inter: discord.Interaction):
     await play_station(inter, "corazon")
 
 
+@tree.command(name="los40", description="Pone Los 40 101.7 en vivo en tu canal de voz")
+async def los40(inter: discord.Interaction):
+    await play_station(inter, "los40")
+
+
+@tree.command(name="disney", description="Pone Radio Disney 95.3 en vivo en tu canal de voz")
+async def disney(inter: discord.Interaction):
+    await play_station(inter, "disney")
+
+
+@tree.command(name="biobio", description="Pone Radio Bío Bío 99.7 en vivo en tu canal de voz")
+async def biobio(inter: discord.Interaction):
+    await play_station(inter, "biobio")
+
+
+@tree.command(name="carabineros", description="Pone Radio Carabineros en vivo en tu canal de voz")
+async def carabineros(inter: discord.Interaction):
+    await play_station(inter, "carabineros")
+
+
 @tree.command(name="stop", description="Apaga la radio y sale del canal de voz")
 async def stop(inter: discord.Interaction):
     wanted.discard(inter.guild.id)
@@ -214,7 +238,7 @@ async def on_ready():
     for g in client.guilds:
         tree.copy_global_to(guild=g)
         await tree.sync(guild=g)
-    log.info("Conectado como %s en %d servidor(es). Comandos: /radio /rock /corazon /stop /cancion", client.user, len(client.guilds))
+    log.info("Conectado como %s en %d servidor(es). Comandos: /radio /rock /corazon /los40 /disney /biobio /carabineros /stop /cancion", client.user, len(client.guilds))
     if not hasattr(client, "_status_task"):
         client._status_task = client.loop.create_task(status_loop())
 
