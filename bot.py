@@ -96,9 +96,21 @@ async def now_playing(station: str) -> dict | None:
         return None
 
 
+class RadioSource(discord.PCMVolumeTransformer):
+    """Audio de la radio que se puede retirar para que su hilo no use el encoder del stream siguiente."""
+    retired = False
+
+    def retire(self) -> None:
+        self.retired = True
+
+    def read(self) -> bytes:
+        data = super().read()
+        return b"" if self.retired else data
+
+
 def start_stream(vc: discord.VoiceClient) -> None:
     station = current.get(vc.guild.id, DEFAULT_STATION)
-    source = discord.PCMVolumeTransformer(
+    source = RadioSource(
         discord.FFmpegPCMAudio(stream_url(station), executable=FFMPEG, before_options=FFMPEG_BEFORE, options="-vn"),
         volume=VOLUME)
 
@@ -109,7 +121,7 @@ def start_stream(vc: discord.VoiceClient) -> None:
         if vc.guild.id in wanted and vc.is_connected():
             asyncio.run_coroutine_threadsafe(restart_later(vc), client.loop)
 
-    vc.play(source, after=after)
+    vc.play(source, after=after, fec=False)   # con FEC, Opus usa SILK, que puede abortar todo el proceso
 
 
 async def restart_later(vc: discord.VoiceClient) -> None:
@@ -140,6 +152,7 @@ async def play_station(inter: discord.Interaction, station: str) -> None:
     current[inter.guild.id] = station
     last_station = station
     if vc.is_playing():
+        vc.source.retire()
         vc.stop()   # el after() no reinicia porque lo hacemos aquí mismo
     start_stream(vc)
     st = STATIONS[station]
