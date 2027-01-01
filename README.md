@@ -69,7 +69,7 @@ Para agregarlo a un servidor hay que ser dueño o tener el permiso **Gestionar s
 
 Al escribir `/` debe aparecer el menú con los comandos del bot; hay que **elegir el comando de la lista** (clic o Tab). Si el menú no aparece aunque el permiso esté bien, reiniciar Discord (Ctrl+R).
 
-**"No pude entrar a *canal*".** El bot no tiene **Conectar** o **Hablar** en ese canal de voz (típico en canales privados). Darle al rol del bot **Ver canal**, **Conectar** y **Hablar** en ese canal.
+**"No pude poner la radio en *canal*".** Lo más común es que el bot no tenga **Conectar** o **Hablar** en ese canal de voz (típico en canales privados). Darle al rol del bot **Ver canal**, **Conectar** y **Hablar** en ese canal.
 
 ## Página web
 
@@ -87,3 +87,13 @@ Suma una entrada en `STATIONS` dentro de `bot.py` y aparecerá sola en `/radio` 
 
 - **Triton/StreamTheWorld:** usa `"mount"` con el nombre de la señal. Incluye los datos de `/cancion`.
 - **Otro proveedor:** usa `"url"` con la dirección directa del audio (MP3, AAC o `.m3u8`). No muestra la canción.
+
+## Versiones
+
+Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md). Los números siguen [SemVer](https://semver.org/lang/es/): arreglos `1.1.x`, funciones o radios nuevas `1.x.0`, cambios que rompen algo `x.0.0`.
+
+Para publicar una versión:
+
+1. En `CHANGELOG.md`, pasa lo de **Sin publicar** a una sección con el número y la fecha, y actualiza los links del final.
+2. Haz merge a `main`.
+3. Crea el release en GitHub con el tag `vX.Y.Z` sobre `main` y pega esa sección como descripción.
