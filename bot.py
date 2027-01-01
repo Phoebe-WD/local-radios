@@ -140,21 +140,23 @@ async def play_station(inter: discord.Interaction, station: str) -> None:
     channel = inter.user.voice.channel
     vc = inter.guild.voice_client
     try:
+        # move_to() no avisa si falla y puede dejar la conexión muerta: es más seguro salir y volver a entrar
+        if vc and (vc.channel != channel or not vc.is_connected()):
+            await vc.disconnect(force=True)
+            vc = None
         if vc is None:
             vc = await channel.connect(self_deaf=True)
-        elif vc.channel != channel:
-            await vc.move_to(channel)
+        wanted.add(inter.guild.id)
+        current[inter.guild.id] = station
+        last_station = station
+        if vc.is_playing():
+            vc.source.retire()
+            vc.stop()   # el after() no reinicia porque lo hacemos aquí mismo
+        start_stream(vc)
     except Exception as e:
-        log.exception("No pude entrar al canal")
-        await inter.followup.send(f"No pude entrar a **{channel.name}**: {e}")
+        log.exception("No pude poner la radio")
+        await inter.followup.send(f"No pude poner la radio en **{channel.name}**: {e}")
         return
-    wanted.add(inter.guild.id)
-    current[inter.guild.id] = station
-    last_station = station
-    if vc.is_playing():
-        vc.source.retire()
-        vc.stop()   # el after() no reinicia porque lo hacemos aquí mismo
-    start_stream(vc)
     st = STATIONS[station]
     np = await now_playing(station)
     extra = f"\n🎵 Sonando: **{np['title']}** — {np['artist']}" if np and np["title"] else ""
